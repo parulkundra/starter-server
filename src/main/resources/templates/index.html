@@ -1,0 +1,825 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocloner: Free Instant AI Voice Cloning</title>
+	 <meta name="keywords" content="ai voice cloning, voice cloning, clone a voice, AI, elevenlabs, coqui ai, free voice cloning, voice cloning online">
+    <meta name="description" content="High-quality Free AI Voice Cloning in just a few seconds. Upload an Audio Sample, and generate a custom voice instantly.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOMfCspxKfnqQwHEM/2MCaJ5rlqTwovxw2V0l5YJ" crossorigin="anonymous">
+
+  <link rel="icon" type="image/png" href="assets/images/favicon2 (1).png">
+  
+ <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3P4M8519Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T3P4M8519Q');
+    </script>
+	
+
+     
+     
+<script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=66d5794ee5d1da0019714047&product=sop' async='async'></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      margin-top:15px;
+    }
+
+    header {
+      overflow: hidden;
+      padding: 10px 0;
+    }
+
+    .logo {
+      float: left;
+    }
+
+    .logo img {
+      max-width: 50px;
+      height: auto;
+    }
+
+    .menu {
+      float: right;
+    }
+
+    /* Hamburger icon for mobile */
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      margin-right: 0px; /* Adjusted right margin to align better */
+      margin-top:-6px;
+    }
+
+    nav ul {
+      display: inline-block;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 600;
+    }
+
+    .btn {
+      background-color: #000;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 0;
+    }
+
+    .hero-text {
+      flex: 1;
+      padding-right: 30px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+    }
+
+    .btn-group a {
+      padding: 10px 20px;
+      font-weight: 700;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-black {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .btn-white {
+      background-color: #fff;
+      color: #000;
+      border: 2px solid #000;
+    }
+
+    .btn-white:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: right;
+    }
+
+    .hero-image img {
+      max-width: 90%;
+      height: auto;
+    }
+
+    .examples {
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .examples h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .example-item {
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .example-item audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+
+    footer p {
+      color: #666;
+    }
+
+
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px; /* Fixed the spacing to make it flush with the right */
+      }
+
+      .menu {
+        float: none;
+        text-align: center;
+      }
+
+      nav ul {
+        display: none;
+        text-align: center;
+        flex-direction: column;
+      }
+
+      nav ul.show {
+        display: block;
+        padding-top: 10px;
+      }
+
+      nav ul li {
+        margin: 10px 0; /* Added spacing between menu items */
+        display: block;
+        width: 100%; /* Ensures menu items appear in full width */
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        padding-right: 0;
+      }
+
+      .hero-image {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 350px; /* Ensure buttons are centered */
+      }
+
+      .btn-group a {
+        margin: 10px 0;
+        width: 100%; /* Ensure buttons don't overflow on mobile */
+      }
+
+      .example-grid {
+        grid-template-columns: 1fr !important; /* Ensure each div occupies full width on mobile */
+      }
+
+      .feature-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .feature-section img, .feature-section .text {
+        max-width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .example-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    
+    
+    
+    
+    
+ .feature-section {
+  overflow: hidden;
+  padding: 60px 0;
+}
+
+.feature-section img {
+  width: 45%;
+  float: left;
+  margin-right: 5%;
+}
+
+.feature-section .text {
+  width: 45%;
+  float: left;
+}
+
+@media (max-width: 768px) {
+  .feature-section img, .feature-section .text {
+    width: 100%;
+    float: none;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+}
+
+
+
+
+.menu .btn {
+    margin-left: auto; /* Ensure there’s no unwanted left-margin */
+}
+
+
+
+
+.btn .fab {
+  margin-right: 10px; /* Adds some space between the icon and the text */
+  vertical-align: middle; /* Ensures the icon aligns nicely with the text */
+}
+
+
+
+
+* {
+    user-select: none;
+}
+
+
+  </style>
+  
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+	
+	  <!-- Top Bar with Notification 
+  <div id="top-bar" style="background-color: #f0f0f0; padding: 10px; text-align: center; position: relative;">
+    <p style="margin: 0;">
+      Are you searching for the old Vocloner? You can find it <a href="old.php" style="color: blue; text-decoration: underline;">here</a>.
+      <button onclick="closeTopBar()" style="margin-left: 20px; background-color: #000; color: #fff; border: none; padding: 5px 10px; cursor: pointer; border-radius: 5px;">
+        I understand
+      </button>
+    </p>
+  </div> -->
+	
+	
+  <header>
+    <div class="container">
+      <div class="logo">
+        <a href="https://vocloner.com"><img src="assets/images/sound-high-resolution-logo-transparent.png" alt="Vocloner Logo"></a>
+      </div>
+      <div class="menu">
+        <span class="menu-toggle" onclick="toggleMenu()">☰</span> <!-- Toggle Icon -->
+        <nav>
+          <ul id="nav-list">
+               <li>&nbsp;</li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="login" class="btn">Login</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero">
+      <div class="hero-text">
+        <h1>Vocloner: Free Instant AI Voice Cloning</h1>
+        <p>Experience the most advanced AI voice cloning technology. Create, share, and listen to cloned voices instantly.</p>
+        <div class="btn-group">
+          <a href="/login" class="btn btn-black">
+  <i class="fab fa-google"></i> Sign in with Google
+</a>
+          <a href="#examples" class="btn btn-white">View Examples</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/images/cloned-bg (1).png">
+      </div>
+    </div>
+  </section>
+
+  <!-- Example Section -->
+
+
+
+
+<section class="examples" id="examples">
+    <div class="container">
+      <h2>Cloned Voice Examples</h2>
+      <div class="example-grid">
+
+        <div class="example-item">
+          <img src="assets/images/trump.jpg" alt="Donald Trump" class="avatar">
+          <h3>Donald Trump</h3>
+          <div class="audio-player">
+            <audio id="audio1" src="assets/voices/edc588de82dd40588df038ae3d80cfe9 (1).mp3"></audio>
+            <div class="controls">
+              <button class="play-pause" onclick="togglePlay('audio1', this)">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="progress-container">
+                <div class="progress-bar" id="progress1"></div>
+              </div>
+              <span class="duration" id="duration1">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-item">
+          <img src="assets/images/musk (2).jpg" alt="Elon Musk" class="avatar">
+          <h3>Elon Musk</h3>
+          <div class="audio-player">
+            <audio id="audio2" src="assets/voices/69aad1d40aeb4e29a19bba26a5145f33.mp3"></audio>
+            <div class="controls">
+              <button class="play-pause" onclick="togglePlay('audio2', this)">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="progress-container">
+                <div class="progress-bar" id="progress2"></div>
+              </div>
+              <span class="duration" id="duration2">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-item">
+          <img src="assets/images/kamala.jpg" alt="Kamala Harris" class="avatar">
+          <h3>Kamala Harris</h3>
+          <div class="audio-player">
+            <audio id="audio3" src="assets/voices/efd8c626ed9948fca867e60f891f5c22-1-_vQMOk5bB.mp3"></audio>
+            <div class="controls">
+              <button class="play-pause" onclick="togglePlay('audio3', this)">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="progress-container">
+                <div class="progress-bar" id="progress3"></div>
+              </div>
+              <span class="duration" id="duration3">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-item">
+          <img src="assets/images/spongebob.jpg" alt="Spongebob" class="avatar">
+          <h3>Spongebob</h3>
+          <div class="audio-player">
+            <audio id="audio4" src="assets/voices/d55c18da32284446bf8308cda0cff191.mp3"></audio>
+            <div class="controls">
+              <button class="play-pause" onclick="togglePlay('audio4', this)">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="progress-container">
+                <div class="progress-bar" id="progress4"></div>
+              </div>
+              <span class="duration" id="duration4">0:00</span>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="example-item">
+          <img src="assets/images/obama.jpg" alt="Barack Obama" class="avatar">
+          <h3>Barack Obama</h3>
+          <div class="audio-player">
+            <audio id="audio6" src="assets/voices/090f64aa7b2448518cb54b207d142b5b.mp3"></audio>
+            <div class="controls">
+              <button class="play-pause" onclick="togglePlay('audio6', this)">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="progress-container">
+                <div class="progress-bar" id="progress6"></div>
+              </div>
+              <span class="duration" id="duration6">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-item">
+          <img src="assets/images/griffin (1).jpg" alt="Peter Griffin" class="avatar">
+          <h3>Peter Griffin</h3>
+          <div class="audio-player">
+            <audio id="audio7" src="assets/voices/ca83e283f6b147618c6d84a60aed5417.mp3"></audio>
+            <div class="controls">
+              <button class="play-pause" onclick="togglePlay('audio7', this)">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="progress-container">
+                <div class="progress-bar" id="progress7"></div>
+              </div>
+              <span class="duration" id="duration7">0:00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+</section>
+
+<style>
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 10px;
+  }
+
+  .example-item {
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .example-item h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .audio-player {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .play-pause {
+    background: none;
+    border: none;
+    font-size: 16px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .play-pause:hover {
+    background-color: #333;
+  }
+
+  .progress-container {
+    flex-grow: 1;
+    height: 5px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    margin: 0 10px;
+    position: relative;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0;
+    background-color: #000;
+    border-radius: 5px;
+  }
+
+  .duration {
+    font-size: 14px;
+    color: #666;
+  }
+</style>
+
+<script>
+function togglePlay(audioId, button) {
+    const audio = document.getElementById(audioId);
+    const progress = document.getElementById('progress' + audioId.replace('audio', ''));
+    const durationLabel = document.getElementById('duration' + audioId.replace('audio', ''));
+
+    if (audio.paused) {
+      audio.play();
+      button.innerHTML = '<i class="fas fa-pause"></i>';
+    } else {
+      audio.pause();
+      button.innerHTML = '<i class="fas fa-play"></i>';
+    }
+
+    audio.addEventListener('timeupdate', function () {
+      const percent = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = percent + '%';
+      durationLabel.textContent = formatTime(audio.currentTime);
+    });
+
+    // Reset play button when the audio ends
+    audio.addEventListener('ended', function () {
+      button.innerHTML = '<i class="fas fa-play"></i>';
+    });
+}
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+</script>
+  
+  
+
+  <!-- Alternating Feature Sections -->
+  <section class="feature-section" id="features">
+    <div class="container">
+      <div class="text">
+        <h2>Instant Voice Cloning</h2>
+        <p>Experience fast and efficient AI voice cloning that takes just seconds. Clone any voice instantly without delays, making the process smooth and hassle-free. Use Vocloner for free, with a daily limit of 1000 characters. It's a simple, cost-effective way to explore voice cloning technology without any financial commitment.</p>
+      </div>
+      <img src="assets/images/vocloner-section-bg-9 (1).png" style="float:right;" alt="Feature 1 Image">
+    </div>
+  </section>
+
+  <section class="feature-section">
+    <div class="container">
+      <img src="assets/images/vocloner-section-bg-8.png" alt="Feature 2 Image" style="border-radius:12px;">
+      <div class="text" align="right">
+        <h2>Model Creation</h2>
+        <p>Create your personalized voice models and save them for future use. It's like having a folder of ready-to-use voices at your disposal whenever you need them.</p>
+      </div>
+    </div>
+  </section>
+
+	
+	
+	  <section class="feature-section">
+    <div class="container">
+      <div class="text">
+        <h2>Natively Multilingual</h2>
+        <p>You can use a single voice to seamlessly speak in multiple languages without needing to create separate models. Whether it’s English, Spanish, French, or any other language, your cloned voice will maintain its natural tone and intonation, delivering high-quality speech in any language you choose.</p>
+      </div>
+      <img src="assets/images/vocloner-section-bg-9.png" style="float:right;" alt="Feature 1 Image">
+    </div>
+  </section>
+	
+	
+	
+	
+	
+	
+<style>
+  .pricing {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.pricing-card {
+  background-color: #f9f9f9;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.pricing-card h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.pricing-card p {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.pricing-card .btn {
+  margin-top: 20px;
+}
+
+/* Ensure one pricing card per line on mobile */
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr !important; /* Forces one column layout */
+  }
+}
+
+/* Adjust for tablet view */
+@media (max-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+
+
+
+.pricing-card .btn {
+    display: inline-block; /* Ensure it behaves as a block for proper centering */
+    margin: 20px auto 0 auto; /* Ensure equal margin on both sides */
+}
+
+
+.pricing {
+   width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      margin-top:15px;
+}
+
+ 
+
+</style>
+
+
+
+
+	
+	<section class="pricing" id="pricing">
+  <div  class="content-container">
+    <h2>Pricing</h2>
+    <br>
+    
+    
+    
+    
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Free</h3>
+         <p><strong>$0/month</strong></p>
+          <p>Up to 3 voices</p>
+          <p>1000<br>characters/day</p>
+        <p>200 characters/request limit</p>
+          <p>Personal use</p>
+ 
+         <a href="login" class="btn btn-black">Get Started</a>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Basic</h3>
+        <p><strong>$8/month</strong></p>
+        <p>Up to 10 voices</p>
+        <p>100,000 characters/month</p>
+        <p>1000 characters/request limit</p>
+          <p>Commercial use</p>
+  
+        <a href="pricing" class="btn btn-black">Subscribe</a>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Pro</h3>
+        <p><strong>$25/month</strong></p>
+        <p>Up to 50 voices</p>
+        <p>500,000 characters/month</p>
+        <p>3000 characters/request limit</p>
+          <p>Commercial use</p>
+ 
+        <a href="pricing" class="btn btn-black">Subscribe</a>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Advanced</h3>
+        <p><strong>$49/month</strong></p>
+        <p>Up to 100 voices</p>
+        <p>1,000,000 characters/month</p>
+        <p>5000 characters/request limit</p>
+          <p>Commercial use</p>
+  
+        <a href="pricing" class="btn btn-black">Subscribe</a>
+      </div>
+      
+      
+       
+    
+
+
+    </div>
+  </div>
+</section>
+
+	
+	
+	
+  <footer>
+    <div class="container">
+      <p style="font-size:0.9em; color:black;">© 2024 Vocloner - <a href="privacy.php" style="color:black;">Privacy</a> - <a href="terms.php"  style="color:black;">Terms of Service/ Refund Policy</a></p>
+    </div>
+  </footer>
+
+
+  <script>
+    function toggleMenu() {
+      var navList = document.getElementById("nav-list");
+      if (navList.classList.contains("show")) {
+        navList.classList.remove("show");
+      } else {
+        navList.classList.add("show");
+      }
+    }
+  </script>
+	
+  <script>
+	function closeTopBar() {
+	  var topBar = document.getElementById("top-bar");
+	  topBar.style.display = "none";
+	}
+ </script>
+</body>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpbh-mt'},{'server':'p3plmcpnl508829'},{'dcenter':'p3'},{'cp_id':'10202273'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>
